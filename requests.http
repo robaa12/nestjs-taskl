@@ -1,0 +1,62 @@
+### Register a new user
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+  "email": "user1@test.com",
+  "password": "password123"
+}
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "user1@test.com",
+  "password": "password123"
+}
+
+### Get all orders for user1
+GET http://localhost:3000/users/user1/orders
+Authorization: Bearer <TOKEN>
+
+### Get all orders for user2
+GET http://localhost:3000/users/user2/orders
+Authorization: Bearer <TOKEN>
+
+### Get order by ID
+GET http://localhost:3000/users/user1/orders/<ORDER_ID>
+Authorization: Bearer <TOKEN>
+
+### Create a new order
+POST http://localhost:3000/users/user1/orders
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "product": "New Product",
+  "quantity": 5
+}
+
+### Update order status
+PATCH http://localhost:3000/users/user1/orders/<ORDER_ID>
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "status": "shipped"
+}
+
+### Update order product and quantity
+PATCH http://localhost:3000/users/user1/orders/<ORDER_ID>
+Content-Type: application/json
+Authorization: Bearer <TOKEN>
+
+{
+  "product": "Updated Product",
+  "quantity": 10
+}
+
+### Delete an order
+DELETE http://localhost:3000/users/user1/orders/<ORDER_ID>
+Authorization: Bearer <TOKEN>
